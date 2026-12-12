@@ -11,10 +11,10 @@ class Student{
         this.student_department=student_department;
     }
     public String toString(){
-        return  "ID : " + student_id + "\n" +
-                "Name: " + student_name + "\n" +
-                "GPA: " + student_gpa + "\n" +
-                "Department: "+ student_department ;
+        return  "ID         : " + student_id + "\n" +
+                "Name       : " + student_name + "\n" +
+                "GPA        : " + student_gpa + "\n" +
+                "Department : "+ student_department ;
     }
 }
 class Task1{
