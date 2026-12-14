@@ -29,7 +29,7 @@ class Task1{
         int n = sc.nextInt();
         sc.nextLine();
         for(int i = 1; i<=n; i++){
-            student_id = student_id + 1;
+            student_id = i;
             System.out.println("Enter student name: ");
             student_name = sc.nextLine();
             System.out.println("Enter student gpa: ");
@@ -40,10 +40,10 @@ class Task1{
             s.add(new Student(student_id, student_name, student_gpa, student_department));
         }
         Iterator<Student> it = s.iterator();
-        System.out.println("Student Details: \n");
+        System.out.println("-----Student Details-----");
         while(it.hasNext()){
             System.out.println(it.next());
-            System.out.println("\n");
+            System.out.println();
         }
     }
 }
