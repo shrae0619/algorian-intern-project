@@ -7,6 +7,7 @@ class Employee{
     private String employee_dept;
     private double employee_salary;
 
+    // Initialize employee details
     Employee (int employee_id, String employee_name, String employee_dept, double employee_salary){
         this.employee_id = employee_id;
         this.employee_name = employee_name;
@@ -14,6 +15,7 @@ class Employee{
         setEmployeeSalary(employee_salary);
     }
 
+    // Getter methods
     public int getEmployeeId() {
         return employee_id;
     }
@@ -27,6 +29,7 @@ class Employee{
         return employee_salary;
     }
 
+    // Setter methods
     public void setEmployeeName(String employee_name) {
         this.employee_name = employee_name;
     }
@@ -43,10 +46,12 @@ class Employee{
         }
     }
 
+    // Validate salary
     private boolean validateSalary(double employee_salary) {
         return employee_salary > 0;
     }
 
+    // Display employee details
     public void display() {
         if (validateSalary(getEmployeeSalary())) {
             System.out.println("-----Employee Details-----");
@@ -70,6 +75,7 @@ class Task2{
         int n = sc.nextInt();
         sc.nextLine();
 
+        // Input and display each employee record (1 to n)
         for (int i = 1; i <= n; i++) {
             int employee_id = i;
 
@@ -84,10 +90,11 @@ class Task2{
             sc.nextLine();
 
             Employee e1 = new Employee(employee_id, employee_name, employee_dept, employee_salary);
-            e.add(e1);
-            e1.display();
+            e.add(e1); // Store current employee record
+            e1.display(); // Display current employee record
         }
 
+        // Update an employee record if requested
         System.out.println("Do you want to update employee details? (yes/no)");
         String choice = sc.nextLine();
 
@@ -123,6 +130,8 @@ class Task2{
                 System.out.println("Employee not found!");
             }
         }
+
+        // Display all employee records after the update process
         System.out.println("-----Final Employee List-----");
         for (Employee employee : e) {
             employee.display();
