@@ -1,5 +1,5 @@
-import java.util.Scanner;
-import java.math.BigDecimal;;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 //interface
 interface Transactions {
@@ -68,7 +68,7 @@ abstract class BankAccount implements Transactions {
     public abstract BigDecimal withdraw(BigDecimal amount_withdraw);
 
     //concrete method
-    void display() {
+    public void display() {
         System.out.println("Bank Account Number  : " + getAccountNo());
         System.out.println("Bank Account Holder  : " + getAccountHolder());
         System.out.println("Bank Account Balance : " + getAccountBalance());
@@ -76,8 +76,8 @@ abstract class BankAccount implements Transactions {
 }
 
 class SavingsAccount extends BankAccount {
-    BigDecimal min_balance;
-    double interest_rate;
+    private BigDecimal min_balance;
+    private double interest_rate;
 
     SavingsAccount(String account_no, String account_holder, BigDecimal account_balance, BigDecimal min_balance, double interest_rate) {
         super(account_no, account_holder, account_balance);
@@ -130,7 +130,7 @@ class SavingsAccount extends BankAccount {
 
     //using the functional interface method
     void calculateAndAddInterest() {
-        InterestCalculation interestCalculation = (balance, interestRate) -> balance.multiply(BigDecimal.valueOf(interestRate)).divide(BigDecimal.valueOf(100));
+        InterestCalculation interestCalculation = (balance, interestRate) -> balance.multiply(BigDecimal.valueOf(interestRate)).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
         BigDecimal interest = interestCalculation.calculateInterest(getAccountBalance(), interest_rate);
         //updating account balance after adding interest
         updateAccountBalance(getAccountBalance().add(interest));
@@ -140,8 +140,8 @@ class SavingsAccount extends BankAccount {
 }
 
 class CurrentAccount extends BankAccount {
-    BigDecimal overdraft_limit;
-    BigDecimal transaction_fee;
+    private BigDecimal overdraft_limit;
+    private BigDecimal transaction_fee;
 
     CurrentAccount(String account_no, String account_holder, BigDecimal account_balance, BigDecimal overdraft_limit, BigDecimal transaction_fee) {
         super(account_no, account_holder, account_balance);
