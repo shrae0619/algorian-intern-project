@@ -170,7 +170,7 @@ class CurrentAccount extends BankAccount {
             return;
         }
         BigDecimal updatedBalance = getAccountBalance().add(amount);
-        //updating account balance after updating
+        //updating account balance after depositing
         updateAccountBalance(updatedBalance);
         System.out.println("Transaction successful");
     }
@@ -199,16 +199,17 @@ class Task3 {
     public static void main(String[] args) {
         // Creating Savings Account
         SavingsAccount savingsAccount = new SavingsAccount("1234567890", "Shrae", new BigDecimal("10000"), new BigDecimal("1000"), 5.0);
+        BankAccount account = savingsAccount;
         System.out.println("\n----- Initial Savings Account -----");
-        savingsAccount.display();
-        savingsAccount.deposit(new BigDecimal("2000")); //deposit
-        savingsAccount.withdraw(new BigDecimal("1000")); //withdraw
+        account.display();
+        account.deposit(new BigDecimal("2000")); //deposit
+        account.withdraw(new BigDecimal("1000")); //withdraw
         savingsAccount.calculateAndAddInterest(); //calculate and add interest
         System.out.println("\n----- Final Savings Account -----");
-        savingsAccount.display(); //final display
+        account.display(); //final display
 
         // Creating Current Account
-        CurrentAccount currentAccount = new CurrentAccount("9876543210", "Shank", new BigDecimal("5000"), new BigDecimal("10000"), new BigDecimal("50"));
+        BankAccount currentAccount = new CurrentAccount("9876543210", "Shank", new BigDecimal("5000"), new BigDecimal("10000"), new BigDecimal("50"));
         System.out.println("\n----- Initial Current Account -----");
         currentAccount.display();
         currentAccount.deposit(new BigDecimal("2000")); //deposit
