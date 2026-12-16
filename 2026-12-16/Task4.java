@@ -61,6 +61,7 @@ class Parcel{
 
     //display method
     public void display(){
+        System.out.println("----- Parcel Details -----");
         System.out.println("Parcel Tracking Number : " + getTrackingNumber());
         System.out.println("Parcel Sender Name     : " + getSenderName());
         System.out.println("Parcel Receiver Name   : " + getReceiverName());
@@ -81,48 +82,27 @@ class DocumentParcel extends Parcel{
 }
 
 class ParcelVerificationSystem{
-    void verifyParcel(Object parcelObject) throws InvalidParcelException{
-        if(parcelObject instanceof Parcel){
-            Parcel parcel = (Parcel) parcelObject; //explicit type casting
-            parcel.display();
-        }
-        else{
-            throw new InvalidParcelException("Parcel object is invalid!");
+    void verifyParcel(Object... parcelObjects) throws InvalidParcelException {
+        for (Object parcelObject : parcelObjects) {
+            if (parcelObject instanceof Parcel) {
+                Parcel parcel = (Parcel) parcelObject;
+                parcel.display();
+            } else {
+                throw new InvalidParcelException("Parcel object is invalid!");
+            }
         }
     }
-
-    public static void main(String[] args){
+    public static void main(String[] args) {
         ParcelVerificationSystem verification = new ParcelVerificationSystem();
-        //express parcel
-        try {
-            ExpressParcel expressParcel = new ExpressParcel("RS061921", "Shrae", "Rithvii", 5.5);
-            System.out.println("-----Express Parcel-----");
-            verification.verifyParcel(expressParcel);
-        }
-        catch (InvalidParcelException exception) {
-            System.out.println(exception.getMessage());
-        }
-        catch (IllegalArgumentException exception) {
-            System.out.println(exception.getMessage());
-        }
 
-        //document parcel
-        try {
-            DocumentParcel documentParcel = new DocumentParcel("SR142607", "Shank", "Rittesh", 1.0);
-            System.out.println("-----Document Parcel-----");
-            verification.verifyParcel(documentParcel);
-        }
-        catch (InvalidParcelException exception) {
-            System.out.println(exception.getMessage());
-        }
-        catch (IllegalArgumentException exception) {
-            System.out.println(exception.getMessage());
-        }
+        ExpressParcel expressParcel = new ExpressParcel("RS061921", "Shrae", "Rithvii", 5.5);
 
-        //invalid string parcel
+        DocumentParcel documentParcel = new DocumentParcel("SR142607", "Shank", "Rittesh", 1.0);
+
+        String invalidParcel = "This is not a parcel";
+
         try {
-            String invalidParcel = "This is not a parcel";
-            verification.verifyParcel(invalidParcel);
+            verification.verifyParcel(expressParcel, documentParcel, invalidParcel);
         }
         catch (InvalidParcelException exception) {
             System.out.println(exception.getMessage());
