@@ -1,7 +1,7 @@
 class FoodOrder {
-    private int orderId;
-    private String customerName;
-    private String foodItem;
+    private final int orderId;
+    private final String customerName;
+    private final String foodItem;
     FoodOrder(int orderId, String customerName, String foodItem) {
         if(!validateOrderId(orderId)){
             throw new IllegalArgumentException("Invalid Order ID!");
@@ -46,43 +46,49 @@ class FoodOrder {
 }
 
 class RestaurantPreparation extends Thread {
-    private FoodOrder foodOrder;
+    private final FoodOrder foodOrder;
     RestaurantPreparation(FoodOrder foodOrder) {
+        super("[Restaurant-Thread]");
+        if (foodOrder == null) {
+            throw new IllegalArgumentException("Food Order cannot be null!");
+        }
         this.foodOrder = foodOrder;
-        setName("[Restaurant-Thread]");
     }
     @Override
     public void run() {
         System.out.println(Thread.currentThread().getName() + " - Order ID: " + foodOrder.getOrderId());
         System.out.println(Thread.currentThread().getName() + " - Preparing " + foodOrder.getFoodItem());
         try {
-            System.out.println("Food Preparation Started...");
+            System.out.println(Thread.currentThread().getName() + " - Food Preparation Started...");
             Thread.sleep(3000);
-            System.out.println("Food Preparation Completed.");
+            System.out.println(Thread.currentThread().getName() + " - Food Preparation Completed!");
         }
         catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
-            System.out.println("Food preparation interrupted.");
+            System.out.println(Thread.currentThread().getName() + "Food preparation interrupted.");
         }
     }
 }
 
 class DeliveryAssignment implements Runnable{
-    private FoodOrder foodOrder;
+    private final FoodOrder foodOrder;
     DeliveryAssignment(FoodOrder foodOrder){
+        if (foodOrder == null) {
+            throw new IllegalArgumentException("Food Order cannot be null!");
+        }
         this.foodOrder = foodOrder;
     }
     @Override
     public void run(){
         System.out.println(Thread.currentThread().getName() + " - Order ID: " + foodOrder.getOrderId());
         try{
-            System.out.println("Finding delivery partner...");
+            System.out.println(Thread.currentThread().getName() + " - Finding delivery partner...");
             Thread.sleep(2000);
-            System.out.println("Delivery partner assigned!");
+            System.out.println(Thread.currentThread().getName() + " - Delivery partner assigned!");
         }
         catch(InterruptedException exception) {
             Thread.currentThread().interrupt();
-            System.out.println("Delivery Partner Assignment interrupted.");
+            System.out.println(Thread.currentThread().getName() + "Delivery Partner Assignment interrupted.");
         }
     }
 }
@@ -96,8 +102,7 @@ class FoodDeliveryApp{
         restaurantThread.start();
 
         DeliveryAssignment deliveryAssignment  = new DeliveryAssignment(foodOrder);
-        Thread deliveryThread = new Thread(deliveryAssignment);
-        deliveryThread.setName("[Delivery-Thread]");
+        Thread deliveryThread = new Thread(deliveryAssignment,"[Delivery-Thread]");
         deliveryThread.start();
 
         try {
