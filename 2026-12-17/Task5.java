@@ -49,13 +49,12 @@ class RestaurantPreparation extends Thread {
     private FoodOrder foodOrder;
     RestaurantPreparation(FoodOrder foodOrder) {
         this.foodOrder = foodOrder;
-        setName("----- Restaurant-Thread -----");
+        setName("[Restaurant-Thread]");
     }
     @Override
     public void run() {
-        System.out.println(Thread.currentThread().getName());
-        System.out.println("Order " + foodOrder.getOrderId());
-        System.out.println("Preparing " + foodOrder.getFoodItem());
+        System.out.println(Thread.currentThread().getName() + " - Order ID: " + foodOrder.getOrderId());
+        System.out.println(Thread.currentThread().getName() + " - Preparing " + foodOrder.getFoodItem());
         try {
             System.out.println("Food Preparation Started...");
             Thread.sleep(3000);
@@ -75,8 +74,7 @@ class DeliveryAssignment implements Runnable{
     }
     @Override
     public void run(){
-        System.out.println(Thread.currentThread().getName());
-        System.out.println("Order " + foodOrder.getOrderId());
+        System.out.println(Thread.currentThread().getName() + " - Order ID: " + foodOrder.getOrderId());
         try{
             System.out.println("Finding delivery partner...");
             Thread.sleep(2000);
@@ -99,7 +97,7 @@ class FoodDeliveryApp{
 
         DeliveryAssignment deliveryAssignment  = new DeliveryAssignment(foodOrder);
         Thread deliveryThread = new Thread(deliveryAssignment);
-        deliveryThread.setName("----- Delivery-Thread -----");
+        deliveryThread.setName("[Delivery-Thread]");
         deliveryThread.start();
 
         try {
