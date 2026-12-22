@@ -101,12 +101,25 @@ class CampusLostFoundSystem {
 
     private final ArrayList<LostItem> lostItems = new ArrayList<>();
     private final HashSet<FoundItem> foundItems = new HashSet<>();
-    synchronized void addLostItem(LostItem lostItem){
-        if (lostItem != null){
-           lostItems.add(lostItem);
+
+    private LostItem lostItem1;
+    private LostItem lostItem2;
+
+    private FoundItem foundItem1;
+    private FoundItem foundItem2;
+
+    CampusLostFoundSystem(LostItem lostItem1, LostItem lostItem2, FoundItem foundItem1, FoundItem foundItem2) {
+        this.lostItem1 = lostItem1;
+        this.lostItem2 = lostItem2;
+        this.foundItem1 = foundItem1;
+        this.foundItem2 = foundItem2;
+    }
+
+    synchronized void addLostItem(LostItem lostItem) {
+        if (lostItem != null) {
+            lostItems.add(lostItem);
             System.out.println("Lost item report added successfully!");
-        }
-        else{
+        } else {
             System.out.println("Invalid lost item report!");
         }
     }
@@ -115,16 +128,24 @@ class CampusLostFoundSystem {
         if (foundItem != null) {
             if (foundItems.add(foundItem)) {
                 System.out.println("Found item report added successfully!");
+            } else {
+                System.out.println("Duplicate found item report! Item ID "
+                        + foundItem.getItemId() + " already exists.");
             }
-            else {
-                System.out.println("Duplicate found item report! Item ID " + foundItem.getItemId() + " already exists.");
-            }
-        }
-        else {
+        } else {
             System.out.println("Invalid found item report!");
         }
     }
 
+    synchronized void addLostItems() {
+        addLostItem(lostItem1);
+        addLostItem(lostItem2);
+    }
+
+    synchronized void addFoundItems() {
+        addFoundItem(foundItem1);
+        addFoundItem(foundItem2);
+    }
 
     void displayReports() {
 
@@ -165,24 +186,17 @@ class CampusLostFoundSystem {
 
 class Task10 {
     public static void main(String[] args) {
-        CampusLostFoundSystem campusLostFoundSystem = new CampusLostFoundSystem();
 
-        LostItem lostItem1 = new LostItem(101,"College ID Card","Samsung",500,"Arjun","1234567890","Library");
-        LostItem lostItem2 = new LostItem(102,"Laptop Charger","HP",1500,"Priya","0987654321","Lab 3");
+        LostItem lostItem1 = new LostItem(101, "College ID Card", "Samsung", 500, "Arjun", "1234567890", "Library");
+        LostItem lostItem2 = new LostItem(102, "Laptop Charger", "HP", 1500, "Priya", "0987654321", "Lab 3");
 
-        Thread lostItemThread = new Thread(() -> {
-            campusLostFoundSystem.addLostItem(lostItem1);
-            campusLostFoundSystem.addLostItem(lostItem2);
-        });
+        FoundItem foundItem1 = new FoundItem(301, "Smartwatch", "Apple", 8000, "Shiva", "6789054321", "Cafeteria");
+        FoundItem foundItem2 = new FoundItem(302, "Water bottle", "Tupperware", 200, "Thirumalai", "5432167890", "Auditorium");
 
-        FoundItem foundItem1 = new FoundItem(301,"Smartwatch","Apple",8000,"Shiva","6789054321","Cafeteria");
-        FoundItem foundItem2 = new FoundItem(305,"Water bottle","Tupperware",200,"Thirumalai","5432167890","Auditorium");
+        CampusLostFoundSystem campusLostFoundSystem = new CampusLostFoundSystem(lostItem1, lostItem2, foundItem1, foundItem2);
 
-        Thread foundItemThread = new Thread(() -> {
-            campusLostFoundSystem.addFoundItem(foundItem1);
-            campusLostFoundSystem.addFoundItem(foundItem2);
-
-        });
+        Thread lostItemThread = new Thread(campusLostFoundSystem::addLostItems);
+        Thread foundItemThread = new Thread(campusLostFoundSystem::addFoundItems);
 
         lostItemThread.start();
         foundItemThread.start();
@@ -190,11 +204,11 @@ class Task10 {
         try {
             lostItemThread.join();
             foundItemThread.join();
-        }
-        catch (InterruptedException exception) {
+        } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
             System.out.println("Exception : " + exception);
         }
+
         campusLostFoundSystem.displayReports();
     }
 }
