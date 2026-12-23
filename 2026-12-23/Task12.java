@@ -37,10 +37,6 @@ class ForensicLab {
         if (labName == null || labName.isBlank()) {
             throw new IllegalArgumentException("Lab name cannot be empty.");
         }
-
-
-
-
         this.labName = labName;
     }
 
