@@ -6,7 +6,7 @@ class Task13 {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/Task13";
         String username = "root";
-        String password = "Shrith@21";
+        String password = System.getenv("DB_PASSWORD");
 
         try (Connection connection = DriverManager.getConnection(url, username, password)) {
             System.out.println("Connected to MySQL successfully!");
