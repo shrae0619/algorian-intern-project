@@ -8,7 +8,7 @@ import java.util.Scanner;
 class MedicineInventoryCRUD {
     private static final String URL = "jdbc:mysql://localhost:3306/Task13";
     private static final String USERNAME = "root";
-    private static final String PASSWORD = "Shrith@21";
+    private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
     private static final Scanner scanner = new Scanner(System.in);
 
