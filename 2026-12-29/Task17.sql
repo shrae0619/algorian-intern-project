@@ -1,2 +1,2 @@
 USE Task13;
-SELECT * FROM products WHERE product_name LIKE 'Dolo%';
+SELECT * FROM medicines WHERE medicine_name LIKE 'Dolo%';
